@@ -1,0 +1,49 @@
+name: Deploy DeutschWort to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - feat/expand-german-vocabulary-500-per-level
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import and validate vocabulary data
+        run: python scripts/import-vocabulary.py
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Validate static site files
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          test -f js/app.js
+          test -f data/vocabulary.js
+          test -f data/written-prompts.js
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
