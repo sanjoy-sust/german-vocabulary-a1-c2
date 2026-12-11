@@ -80,10 +80,20 @@ def main() -> None:
                     f"{level} has only {len(entries)} source entries; "
                     f"at least {MIN_PER_LEVEL} are required."
                 )
-            donors = grouped[donor_level]
+            donors = result[donor_level] if donor_level in result else [
+                normalize(row, donor_level, i + 1)
+                for i, row in enumerate(grouped[donor_level])
+            ]
             needed = MIN_PER_LEVEL - len(entries)
-            for i, row in enumerate(donors[:needed], start=1):
-                entries.append(normalize(row, level, i, review=True))
+            for i, donor in enumerate(donors[:needed], start=1):
+                donor_row = {
+                    "id": donor["id"], "word": donor["word"],
+                    "article": donor["article"], "plural": donor["plural"],
+                    "english": donor["english"], "example_de": donor["exampleDe"],
+                    "example_en": donor["exampleEn"], "pos": donor["pos"],
+                    "level": donor.get("reviewLevel", donor_level),
+                }
+                entries.append(normalize(donor_row, level, i, review=True))
         if len(entries) < MIN_PER_LEVEL:
             raise RuntimeError(f"{level} still has only {len(entries)} entries.")
         result[level] = entries
