@@ -25,6 +25,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import and validate vocabulary data
+        run: python scripts/import-vocabulary.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Validate static site files
