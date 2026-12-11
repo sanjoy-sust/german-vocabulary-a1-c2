@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn German vocabulary from A1 to C2 with flashcards, multiple-choice exams and guided writing practice.">
+<meta name="theme-color" content="#ffffff"><title>DeutschWort — German Vocabulary A1–C2</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#" aria-label="DeutschWort home"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>DeutschWort</a>
+<nav class="navlinks" aria-label="Main navigation">
+<button data-nav="home" class="active">Home</button><button data-nav="levels">Levels</button><button data-nav="vocabulary">Vocabulary</button><button data-nav="exam">MCQ Test</button><button data-nav="written">Written Test</button><button data-nav="results">Results</button>
+</nav></div></header>
+<div id="home" class="section active">
+<div class="hero"><div class="container hero-grid"><div><div class="kicker">Deutsch lernen · A1 bis C2</div><h1>Build your German, <span style="color:#dd0000">one word</span> at a time.</h1><p>Learn useful vocabulary, practise recall with flashcards, test your knowledge and improve your written German — from beginner to proficient level.</p><div class="toolbar"><button class="btn red" data-go="levels">Explore levels</button><button class="btn light" data-go="exam">Start a quick test</button></div></div><div class="hero-mark" aria-hidden="true"><span>DE</span></div></div></div>
+<main class="container"><div class="section-head"><div><div class="eyebrow">Your learning path</div><h2>Six levels. One clear path.</h2></div><p class="muted">Choose your current level and build confidence step by step.</p></div><div class="grid" id="homeLevels"></div>
+<div class="grid" style="margin-top:22px"><article class="panel"><div class="eyebrow">01 · Learn</div><h3>Vocabulary cards</h3><p class="muted">Search words, filter by part of speech and flip cards to practise active recall.</p><button class="btn light" data-go="vocabulary">Browse words</button></article><article class="panel"><div class="eyebrow">02 · Test</div><h3>Multiple-choice exams</h3><p class="muted">Generate a fresh test from the vocabulary at your selected level.</p><button class="btn light" data-go="exam">Take an exam</button></article><article class="panel"><div class="eyebrow">03 · Write</div><h3>Written practice</h3><p class="muted">Respond to level-based prompts and receive basic rule-based suggestions.</p><button class="btn light" data-go="written">Practise writing</button></article></div></main>
+</div>
+<main class="container">
+<section id="levels" class="section"><div class="section-head"><div><div class="eyebrow">Choose your level</div><h2>German proficiency levels</h2></div><p class="muted">The word lists are starter sets and can be extended in the local data file.</p></div><div id="levelGrid" class="grid"></div></section>
+<section id="vocabulary" class="section"><div class="section-head"><div><div class="eyebrow">Vocabulary library</div><h2>Learn and review words</h2></div><div class="toolbar"><select id="vocabLevel" class="field" aria-label="Vocabulary level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div></div><div class="panel"><div class="toolbar"><input id="wordSearch" class="field search" type="search" placeholder="Search German or English…" aria-label="Search vocabulary"><select id="posFilter" class="field" aria-label="Filter by part of speech"><option value="">All parts of speech</option><option value="noun">Nouns</option><option value="verb">Verbs</option><option value="adjective">Adjectives</option><option value="adverb">Adverbs</option></select><button id="flashMode" class="btn gold">Flashcard help</button></div><p id="wordCount" class="muted" style="margin-bottom:0"></p></div><div id="wordGrid" class="words"></div></section>
+<section id="exam" class="section"><div class="section-head"><div><div class="eyebrow">Knowledge check</div><h2>Multiple-choice exam</h2></div><p class="muted">Questions are generated from your selected vocabulary level.</p></div>
+<div id="examSetup" class="panel"><div class="toolbar"><label>Level <select id="examLevel" class="field"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>Questions <select id="examLength" class="field"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions</option></select></label><button id="startExam" class="btn red">Start exam</button></div><p class="muted">Each exam includes meaning, translation, article and sentence-completion questions. Practice pass mark: 60%.</p></div>
+<div id="examArea" class="exam-layout" hidden><div class="exam-top"><strong id="examMeta"></strong><span class="muted"><span id="answeredCount">0</span> answered</span></div><div id="examQuestions"></div><div class="exam-controls"><button id="resetExam" class="btn light">Cancel</button><button id="submitExam" class="btn red">Submit exam</button></div><div id="examResult" hidden style="margin-top:20px"></div></div></section>
+<section id="written" class="section"><div class="section-head"><div><div class="eyebrow">Writing practice</div><h2>Express yourself in German</h2></div><p class="muted">Feedback is based on simple rules, not an AI or full grammar engine.</p></div>
+<div class="panel"><div class="toolbar"><label>Level <select id="writtenLevel" class="field"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button id="newPrompt" class="btn light">New prompt</button></div><p id="writtenPrompt" class="prompt"></p><label for="writtenAnswer"><strong>Your answer</strong></label><textarea id="writtenAnswer" placeholder="Schreiben Sie Ihre Antwort hier …"></textarea><div class="toolbar" style="margin-top:14px"><button id="checkWriting" class="btn red">Check my writing</button><button id="showModel" class="btn light">Show model answer</button></div></div>
+<div id="writtenResults" class="panel" hidden><h3>Writing feedback</h3><div id="writtenStats" class="stats"></div><p class="muted">Suggestions are automated heuristics. They may miss errors or flag correct language; they are not a substitute for a teacher.</p><div id="issueList"></div></div>
+<div id="modelAnswer" class="panel" hidden><h3>Model answer</h3><p id="modelText"></p></div></section>
+<section id="results" class="section"><div class="section-head"><div><div class="eyebrow">Your progress</div><h2>Exam score history</h2></div><button id="clearHistory" class="btn light">Clear history</button></div><div class="panel history-wrap"><table class="history-table"><thead><tr><th>Date</th><th>Level</th><th>Score</th><th>Percentage</th><th>Status</th></tr></thead><tbody id="historyBody"></tbody></table></div><p class="muted">Scores are stored only in this browser using localStorage.</p></section>
+</main>
+<footer><div class="container"><strong>DeutschWort</strong> · Learn German from A1 to C2.<br>Vocabulary is provided for learning purposes. Written-test feedback is heuristic and is not a substitute for instruction from a qualified German teacher. Progress stays in your browser.</div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+<script type="module">
+import { vocabulary } from "./data/vocabulary.js";
+const box=document.getElementById("homeLevels");
+const levels=["A1","A2","B1","B2","C1","C2"];
+const desc=["Beginner","Elementary","Intermediate","Upper intermediate","Advanced","Proficient"];
+box.innerHTML=levels.map((l,i)=>`<article class="level-card" data-home-level="${l}"><div class="level-top"><span class="level-code">${l}</span><span class="level-badge">${vocabulary[l].length} words</span></div><p>${desc[i]} vocabulary starter set</p><div class="progress"><span style="width:${vocabulary[l].length/30*100}%"></span></div></article>`).join("");
+box.querySelectorAll("[data-home-level]").forEach(c=>c.addEventListener("click",()=>{document.querySelector('[data-nav="vocabulary"]').click();document.getElementById("vocabLevel").value=c.dataset.homeLevel;document.getElementById("vocabLevel").dispatchEvent(new Event("change"));}));
+</script>
+</body></html>
